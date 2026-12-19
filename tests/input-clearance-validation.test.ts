@@ -54,8 +54,8 @@ test("valid input still blocks overlapping test point placement", () => {
 for (const field of clearanceFields) {
   test(`rejects invalid ${field} before routing`, () => {
     for (const value of [NaN, Infinity, -Infinity, -0.1]) {
-      expect(() =>
-        new TestPointSolver({ ...input, [field]: value }, options),
+      expect(
+        () => new TestPointSolver({ ...input, [field]: value }, options),
       ).toThrow(field)
     }
   })
@@ -68,8 +68,8 @@ for (const field of clearanceFields) {
 
 test("rejects nonpositive or nonfinite minimum trace width", () => {
   for (const minTraceWidth of [NaN, Infinity, -Infinity, -0.1, 0]) {
-    expect(() =>
-      new TestPointSolver({ ...input, minTraceWidth }, options),
+    expect(
+      () => new TestPointSolver({ ...input, minTraceWidth }, options),
     ).toThrow("minTraceWidth")
   }
 })
